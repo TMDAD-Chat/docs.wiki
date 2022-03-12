@@ -42,14 +42,63 @@ Servicio encargado de recibir nuevos mensajes, comprobar que sean válidos y alm
 
 Servicio encargado de recuperar mensajes antiguos para una conversación punto a punto o de sala.
 
+#### Descripción funcional
+
+- N/A
+
+#### Descripción técnica
+
+- N/A
+
 ## Message Processor
 **Nombre del servicio:** message-pcs
+
+DESC
+
+#### Descripción funcional
+
+- N/A
+
+#### Descripción técnica
+
+- N/A
 
 ## Message Push API
 **Nombre del servicio:** message-push-api
 
+DESC
+
+#### Descripción funcional
+
+- N/A
+
+#### Descripción técnica
+
+- N/A
+
 ## User API
 **Nombre del servicio:** user-api
 
+DESC
+
+#### Descripción funcional
+
+- N/A
+
+#### Descripción técnica
+
+- N/A
+
 ## File API
 **Nombre del servicio:** file-api
+
+Servicio encargado de almacenar el contenido de los mensajes de tipo fichero
+
+#### Descripción funcional
+
+- El servicio permite enviar vía REST un fichero a almacenar y se devuelve un identificador único
+- El servicio permite recuperar un fichero a través de su identificador único.
+
+#### Descripción técnica
+
+- N/A
