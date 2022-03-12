@@ -1,10 +1,12 @@
 # Arquitectura provisional (Marzo 2021)
-![archProposal drawio](https://user-images.githubusercontent.com/5951744/158025328-21f4b24c-e55c-41db-854c-f785d69363d1.png)
+![archProposal drawio](./images/architecture.png)
 
 La arquitectura propuesta es una arquitectura de microservicios basada en eventos, por lo que no hay comunicación entre dos servicios si no está involucrado el broker de mensajes (RabbitMQ previsiblemente).
 
 # Descripción funcional de cada servicio
 A continuación se listan los distintos servicios utilizados en la arquitectura previa
+
+---
 
 ## Trending Topic API
 **Nombre del servicio:** trending-topic-api
@@ -20,6 +22,9 @@ Este servicio es el encargado del cálculo en tiempo real de las palabras más u
 #### Descripción técnica
 
 - Recibe peticiones vía REST y ofrece un endpoint SSE.
+
+
+---
 
 ## Message Receiver API
 **Nombre del servicio:** message-receiver-api
@@ -37,6 +42,8 @@ Servicio encargado de recibir nuevos mensajes, comprobar que sean válidos y alm
 - El mensaje se recibe vía REST, los usuarios y salas disponibles vía topic X.
 - El evento generado se escribe en el topic incoming-messages.
 
+
+---
 ## Historical API
 **Nombre del servicio:** message-historical-api
 
@@ -44,50 +51,70 @@ Servicio encargado de recuperar mensajes antiguos para una conversación punto a
 
 #### Descripción funcional
 
-- N/A
+- Dada una petición de recuperación de N mensajes anteriores a una fecha T, extraerlos de la base de datos y encolarlos para su procesamiento posterior
 
 #### Descripción técnica
 
-- N/A
+- Las peticiones se reciben vía REST y se generan N eventos (o menos si no hay suficientes mensajes en la DB) en el topic reprocess-messages
+
+---
 
 ## Message Processor
 **Nombre del servicio:** message-pcs
 
-DESC
+Servicio para realizar el procesamiento de mensajes y dejarlos preparados para ser leídos por los clientes
 
 #### Descripción funcional
 
-- N/A
+- Dado un mensaje para un receptor (otro usuario o sala de chat), lo procesa y envía a los usuarios finales. 
+- En caso de ser un mensaje para un usuario, este procesamiento es simplemente reenviar lo que ha recibido.
+- (1) Si el mensaje es para una sala de chat, el procesamiento es generar un mensaje para cada uno de los usuarios en esa sala.
+
+**NOTA**: El punto (1) está pendiente de validación. Hay que probar si enviar un mensaje a un topic con múltiples consumidores permite que todos los lean y ninguno pierda su mensaje ni lo lea más de una vez. 
 
 #### Descripción técnica
 
-- N/A
+- La cola de salida será de tipo *topic*, como se describe en la wiki correspondiente a esa cola.
+- El comportamiento del apartado anterior aplica a las dos colas de las que lee este servicio.
+
+---
 
 ## Message Push API
 **Nombre del servicio:** message-push-api
 
-DESC
+Servicio encargado de entregar a cada cliente los mensajes que necesita leer
 
 #### Descripción funcional
 
-- N/A
+- Recibido un evento representando un mensaje, lo enruta a su consumidor
 
 #### Descripción técnica
 
-- N/A
+- Se dispondrá de dos endpoints lógicos, cada uno representando un consumidor concreto:
+  1. Para obtener todos los mensajes punto a punto de un usuario, es decir, los recibidos por otros usuarios. (e.g. GET /messages?user={id})
+  2. Para obtener todos los mensajes de un usuario en una sala de chat concreta. (e.g. GET /messages?user={id}&room={room}))
+
+---
 
 ## User API
 **Nombre del servicio:** user-api
 
-DESC
+Servicio encargado de gestionar usuarios y salas de chat.
 
 #### Descripción funcional
 
-- N/A
+- El servicio permite
+  - Crear usuario
+  - Borrar usuario
+  - Crear sala de chat
+  - Borrar sala de chat
+  - Asignar usuario a sala
 
 #### Descripción técnica
 
-- N/A
+- Cualquier operación realizada genera un evento en el topic de usuarios.
+
+---
 
 ## File API
 **Nombre del servicio:** file-api
@@ -102,3 +129,5 @@ Servicio encargado de almacenar el contenido de los mensajes de tipo fichero
 #### Descripción técnica
 
 - N/A
+
+---
