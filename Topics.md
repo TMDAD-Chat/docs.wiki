@@ -59,6 +59,11 @@ Almacena eventos relacionados con:
 
 Almacena mensajes pendientes de ser leídos por un cliente, bien por que no estuviese conectado en el momento del envío o por que se hubiese solicitado su recuperación del histórico.
 
+#### Topics
+Esta cola es de tipo *topic*, con los siguientes patrones admitidos:
+- user.\<name> para los mensajes que debe recibir un usuario con nombre *\<name>*.
+- room.\<id>.user.\<name> para los mensajes que debe recibir el usuario *\<name>* en la sala de chat con id *\<id>*
+
 #### Esquema
 ```
 {
