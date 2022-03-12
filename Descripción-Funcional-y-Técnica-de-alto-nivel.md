@@ -25,6 +25,7 @@ Este servicio es el encargado del cálculo en tiempo real de las palabras más u
 #### Descripción técnica
 
 - Recibe peticiones vía REST y ofrece un endpoint SSE.
+- Las peticiones serán válidas sólo si el usuario es un superusuario.
 
 
 ---
@@ -44,6 +45,10 @@ Servicio encargado de recibir nuevos mensajes, comprobar que sean válidos y alm
 
 - El mensaje se recibe vía REST, los usuarios y salas disponibles vía topic X.
 - El evento generado se escribe en el topic incoming-messages.
+- Los mensajes recibidos pueden ser:
+  - Para otro usuario, que se deja pasar siempre.
+  - Para una sala, que será válido sólo si el usuario está en esa sala.
+  - Para todos los usuarios, que será válido si el usuario que lo envía es un superusuario.
 
 
 ---
