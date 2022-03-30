@@ -27,6 +27,9 @@ Este servicio es el encargado del cálculo en tiempo real de las palabras más u
 - Recibe peticiones vía REST y ofrece un endpoint SSE.
 - Las peticiones serán válidas sólo si el usuario es un superusuario.
 
+#### Patrones EIP
+
+- **Pendiente**
 
 ---
 
@@ -50,6 +53,9 @@ Servicio encargado de recibir nuevos mensajes, comprobar que sean válidos y alm
   - Para una sala, que será válido sólo si el usuario está en esa sala.
   - Para todos los usuarios, que será válido si el usuario que lo envía es un superusuario.
 
+#### Patrones EIP
+
+- **Pendiente**
 
 ---
 ## Historical API
@@ -64,6 +70,10 @@ Servicio encargado de recuperar mensajes antiguos para una conversación punto a
 #### Descripción técnica
 
 - Las peticiones se reciben vía REST y se generan N eventos (o menos si no hay suficientes mensajes en la DB) en el topic reprocess-messages
+
+#### Patrones EIP
+
+- **Pendiente**
 
 ---
 
@@ -85,6 +95,10 @@ Servicio para realizar el procesamiento de mensajes y dejarlos preparados para s
 - La cola de salida será de tipo *topic*, como se describe en la wiki correspondiente a esa cola.
 - El comportamiento del apartado anterior aplica a las dos colas de las que lee este servicio.
 
+#### Patrones EIP
+
+- **Pendiente**
+
 ---
 
 ## Message Push API
@@ -96,11 +110,19 @@ Servicio encargado de entregar a cada cliente los mensajes que necesita leer
 
 - Recibido un evento representando un mensaje, lo enruta a su consumidor
 
+#### Patrones EIP
+
+- **Pendiente**
+
 #### Descripción técnica
 
 - Se dispondrá de dos endpoints lógicos, cada uno representando un consumidor concreto:
   1. Para obtener todos los mensajes punto a punto de un usuario, es decir, los recibidos por otros usuarios. (e.g. GET /messages?user={id})
   2. Para obtener todos los mensajes de un usuario en una sala de chat concreta. (e.g. GET /messages?user={id}&room={room}))
+
+#### Patrones EIP
+
+- **Pendiente**
 
 ---
 
@@ -122,6 +144,10 @@ Servicio encargado de gestionar usuarios y salas de chat.
 
 - Cualquier operación realizada genera un evento en el topic de usuarios.
 
+#### Patrones EIP
+
+- **Pendiente**
+
 ---
 
 ## File API
@@ -137,5 +163,9 @@ Servicio encargado de almacenar el contenido de los mensajes de tipo fichero
 #### Descripción técnica
 
 - N/A
+
+#### Patrones EIP
+
+- **Pendiente**
 
 ---
