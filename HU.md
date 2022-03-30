@@ -12,12 +12,24 @@
 
 ## Criterios de aceptación
 
-### HU 1: Mensajes (X/6 - X%)
-- [ ] Mensajes en texto plano
-- [ ] Mensajes punto a punto conociendo el nombre del usuario
-- [ ] Notificar automáticamente del mensaje cuando se reconecta un usuario
-- [ ] Intercambiar mensajes con al menos 5 usuarios
-- [ ] Los mensajes llegan en push
+| HU | Completados | Total | % completitud |
+|:---:|:---:|:---:|:---:|
+| **1** | 5 | 6 | 83.33%
+| **2** | 0 | 7 | 0.00%
+| **3** | 0 | 15 | 0.00%
+| **4** | 0 | 3 | 0.00%
+| **5** | 5 | 6 | 83.33%
+| **6** | 0 | 3 | 0.00%
+| **7** | 4 | 14 | 28.57%
+| **Total** | 14 | 54 | 25.92%
+
+
+### HU 1: Mensajes (5/6 - 83.33%)
+- [X] Mensajes en texto plano
+- [X] Mensajes punto a punto conociendo el nombre del usuario
+- [X] Notificar automáticamente del mensaje cuando se reconecta un usuario
+- [X] Intercambiar mensajes con al menos 5 usuarios
+- [X] Los mensajes llegan en push
 - [ ] Ningún mensaje tarda más de 60s en llegar si el usuario está online
 
 ### HU 2: Envío de ficheros (X/7 - X%)
@@ -53,12 +65,12 @@
 
 ***NOTA***: Conflicto entre requisitos 2 y 4 de la hoja de Moodle. **PREGUNTAR**
 
-### HU 5: Mensajes globales (X/6 - X%)
-- [ ] Sólo mensajes de texto
-- [ ] Mensajes en texto plano
-- [ ] Notificar automáticamente del mensaje cuando se reconecta un usuario
-    - [ ] Mensajes globales
-- [ ] Los mensajes llegan en push
+### HU 5: Mensajes globales (5/6 - 83.33%)
+- [X] Sólo mensajes de texto
+- [X] Mensajes en texto plano
+- [X] Notificar automáticamente del mensaje cuando se reconecta un usuario
+    - [X] Mensajes globales
+- [X] Los mensajes llegan en push
 - [ ] Ningún mensaje tarda más de 60s en llegar si el usuario está online
 
 ### HU 6: Trending topics (X/3 - X%)
@@ -66,18 +78,18 @@
 - [ ] Generación de una lista de temas o palabras tendencia en tiempo real
 - [ ] Actualización en tiempo real de las tendencias
 
-### HU 7: Monitorización (X/14 - X%)
+### HU 7: Monitorización (4/14 - 28.57%)
 - [ ] Generar en tiempo real indicadores de monitorización
   - [ ] Número de chats activos
-  - [ ] Número de usuarios online
+  - [X] Número de usuarios online
   - [ ] Mensajes intercambiados por minuto
   - [ ] Bytes intercambiados por minuto
-  - [ ] RabbitMQ
+  - [X] RabbitMQ
   - [ ] PostgreSQL
 - [ ] Visualización en un dashboard de administración
-  - [ ] Número de chats activos
+  - [X] Número de chats activos
   - [ ] Número de usuarios online
   - [ ] Mensajes intercambiados por minuto
   - [ ] Bytes intercambiados por minuto
-  - [ ] RabbitMQ
+  - [X] RabbitMQ
   - [ ] PostgreSQL
