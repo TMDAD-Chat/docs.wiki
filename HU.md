@@ -21,7 +21,7 @@
 | **5** | 5 | 6 | 83.33%
 | **6** | 0 | 3 | 0.00%
 | **7** | 14 | 14 | 100%
-| **Total** | 32 (42) | 54 | 59.26%(77.78%)
+| **Total** | 33 (42) | 54 | 61.11%(77.78%)
 
 Si un número aparece entre paréntesis implica que se ha hecho el desarrollo pero no se ha integrado con el código principal.
 
