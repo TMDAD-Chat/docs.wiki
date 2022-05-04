@@ -3,7 +3,7 @@
 La arquitectura propuesta es una arquitectura de microservicios basada en eventos, por lo que no hay comunicación entre dos servicios si no está involucrado el broker de mensajes (RabbitMQ previsiblemente).
 
 ![archProposal drawio](./images/architecture.png)
-![archProposal drawio](./images/Deployment_Diagram.png)
+![archProposal drawio2](./images/DeploymentDiagram.png)
 
 **NOTA:** Pendiente de realizar una simplificación del diagrama siguiendo DDD.
 
